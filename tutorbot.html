@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="experience">
+<main>
+<div class="wrap page">
+  <div class="prose"><p><a href="productdesign.html">&larr; Back to Product Design</a></p></div>
+  <h1>Tutor Bot</h1>
+  <p class="lede wide">I have always enjoyed finding ways to make technology more engaging and useful. Through The STEM Connect, I led Scratch and Python workshops and helped organize STEM Nights for more than 30 students. Through The STEM Hub, I spent two hours every Friday conducting hands-on experiments with elementary schoolers. These experiences made me notice two recurring problems: students often struggle to stay focused, and they don't always have the support they need when they get stuck. I wanted to create something fun that could address both. Tutor Bot was my answer. It's an AI-powered study lamp that sits on your desk. It provides personalized tutoring and practice quizzes that adjust to each student's pace, while tracking movement to recognize when someone is getting distracted and help them refocus. I built a website for it and further developed the concept through the Bettermind Labs program. As the project evolved, I began to realize that focus isn't just a software problem; it can also be addressed through physical design. I researched circadian rhythms and how lighting affects attention, which led to the Cadence Lamp: a desk lamp with slow rotation and adjustable lighting that provides gentle cues for study time and breaks, eliminating the need to constantly check a phone or timer.</p>
+      <div style="display:flex;justify-content:center;align-items:flex-end;gap:20px;margin:-22px 0 32px">
+    <svg width="135" height="90" viewBox="0 0 150 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex:none;color:var(--accent)"><path d="M30 8C30 74 84 92 148 82"/><path d="M128 72L148 82L132 97"/></svg>
+    <a class="btn" href="https://tutor-bot-4hvl.onrender.com" target="_blank" rel="noopener" style="margin-bottom:-8px">Visit The Tutor Bot</a>
+  </div>
+
+  <p class="lede">Here is my entire process from start to finish.</p>
+  <div class="slides" id="slides"></div>
+  <img class="cert" id="tbCert" src="certificates/betterminds-certificate.jpg" alt="Bettermind Labs certificate" style="margin-top:48px">
+</div>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button type="button" class="lb-btn lb-prev" id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <img id="lightboxImg" alt="">
+  <button type="button" class="lb-btn lb-next" id="next" aria-label="Next slide"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="lb-count" id="count"></div>
+</div>
+<div class="lightbox" id="certBox" hidden><img id="certBig" alt=""></div>
+</main>
+<script src="site.js"></script>
+<script>
+(function(){
+  var COUNT=15, EXT="png", idx=1;
+  var grid=document.getElementById("slides"), box=document.getElementById("lightbox"),
+      big=document.getElementById("lightboxImg"), counter=document.getElementById("count");
+  function path(n){return "slides/slide-"+n+"."+EXT}
+  function show(n){idx=((n-1+COUNT)%COUNT)+1;big.src=path(idx);big.alt="Slide "+idx;counter.textContent=idx+" / "+COUNT}
+  function close(){box.hidden=true}
+  for(var i=1;i<=COUNT;i++){
+    grid.insertAdjacentHTML("beforeend",'<button type="button" class="slide" data-n="'+i+'" aria-label="Open slide '+i+'"><img src="'+path(i)+'" alt="Slide '+i+'" loading="lazy"></button>');
+  }
+  grid.addEventListener("click",function(e){var b=e.target.closest(".slide");if(b){show(+b.dataset.n);box.hidden=false}});
+  document.getElementById("prev").addEventListener("click",function(e){e.stopPropagation();show(idx-1)});
+  document.getElementById("next").addEventListener("click",function(e){e.stopPropagation();show(idx+1)});
+  box.addEventListener("click",function(e){if(e.target===box){close()}});
+  window.addEventListener("keydown",function(e){
+    if(box.hidden){return}
+    if(e.key==="ArrowRight"){e.preventDefault();show(idx+1)}
+    else if(e.key==="ArrowLeft"){e.preventDefault();show(idx-1)}
+    else if(e.key==="Escape"){close()}
+  });
+  var c=document.getElementById("tbCert"), cb=document.getElementById("certBox"), cg=document.getElementById("certBig");
+  c.addEventListener("click",function(){cg.src=c.src;cg.alt=c.alt;cb.hidden=false});
+  cb.addEventListener("click",function(){cb.hidden=true});
+  window.addEventListener("keydown",function(e){if(e.key==="Escape"){cb.hidden=true}});
+})();
+</script>
+</body>
+</html>
